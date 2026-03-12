@@ -1,0 +1,233 @@
+<?php
+/*
+Template Name: Veterinaria Spa Premium
+*/
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Veterinaria – Spa Canino & Felino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <?php wp_head(); ?>
+    <style>
+        :root {
+            --mint: #2DDBB4;
+            --mint-light: #E8FAF6;
+            --mint-dark: #1ab898;
+            --navy: #0A1628;
+            --navy2: #1a2e4a;
+            --text: #1a1a2e;
+            --muted: #6b7280;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e9ef;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; }
+
+        /* NAV */
+        nav {
+            position:fixed; top:0; width:100%; z-index:100;
+            background:rgba(255,255,255,0.97); backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--border);
+            padding:0 6%; height:68px;
+            display:flex; align-items:center; justify-content:space-between;
+        }
+        .nav-logo { font-weight:800; font-size:1.15rem; color:var(--navy); display:flex; align-items:center; gap:8px; }
+        .nav-logo span { color: var(--mint-dark); }
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--text); font-size:.88rem; font-weight:600; transition:color .2s; }
+        .nav-links a:hover { color:var(--mint-dark); }
+        .nav-cta {
+            background:var(--mint); color:var(--navy); padding:.55rem 1.3rem;
+            border-radius:8px; text-decoration:none; font-size:.86rem; font-weight:800;
+            transition:all .2s;
+        }
+        .nav-cta:hover { background:var(--mint-dark); transform:translateY(-1px); box-shadow: 0 4px 12px rgba(45,219,180,0.3); }
+
+        /* HERO */
+        .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:120px 6% 60px; gap:3rem; }
+        .hero-breadcrumb { font-size:.73rem; font-weight:600; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-bottom:1.2rem; display:flex; align-items:center; gap:.4rem; }
+        .hero-breadcrumb .bc-accent { color:var(--mint-dark); }
+        .hero h1 { font-size:clamp(2.4rem,4.5vw,3.6rem); font-weight:800; line-height:1.1; color:var(--navy); margin-bottom:1.2rem; }
+        .hero h1 .accent { color:var(--mint-dark); }
+        .hero-desc { font-size:1.1rem; color:var(--muted); line-height:1.75; margin-bottom:2rem; max-width:460px; }
+        .btn-main { background:var(--mint); color:var(--navy); padding:.85rem 1.8rem; border-radius:10px; text-decoration:none; font-weight:800; font-size:.92rem; box-shadow:0 4px 18px rgba(45,219,180,.35); transition:all .2s; display:inline-block; }
+        .btn-main:hover { background:var(--mint-dark); transform:translateY(-2px); }
+        
+        /* IMAGEN PLACEHOLDER MEJORADA */
+        .hero-img-wrap { width:100%; aspect-ratio:4/5; border-radius:24px; background:var(--mint-light); border:2px dashed var(--mint); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--mint-dark); text-align:center; position:relative; overflow:hidden;}
+        .hero-float { position:absolute; bottom:20px; left:-24px; background:#fff; border-radius:16px; padding:1rem 1.3rem; box-shadow:0 8px 30px rgba(0,0,0,0.12); display:flex; align-items:center; gap:.8rem; z-index:10; }
+
+        /* SECCIONES */
+        section { padding:100px 6%; }
+        .sec-label { font-size:.73rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mint-dark); margin-bottom:.6rem; display:block; }
+        .sec-title { font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; color:var(--navy); line-height:1.2; margin-bottom:1rem; }
+        .t-center { text-align:center; }
+
+        /* GRID SERVICIOS */
+        .spa-row { display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:3rem; justify-content:center; }
+        .spa-tile { background:#fff; border-radius:20px; padding:2rem; text-align:center; flex:1; min-width:200px; border:1px solid var(--border); transition:all .3s; }
+        .spa-tile:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.05); border-color:var(--mint); }
+        .st-icon { font-size:2.5rem; margin-bottom:1rem; display:block; }
+
+        /* REVEAL ANIMATION */
+        .reveal { opacity:0; transform:translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        /* FORMULARIO */
+        .bk-form-card { background:#fff; border-radius:24px; padding:2.5rem; border:1.5px solid var(--border); box-shadow:0 16px 54px rgba(0,0,0,.07); }
+        .chip { padding:.5rem 1rem; border:1.5px solid var(--border); border-radius:50px; cursor:pointer; font-size:.85rem; transition:all 0.2s; }
+        .chip.active { background:var(--mint); border-color:var(--mint); color:var(--navy); font-weight:700; }
+        
+        /* FOOTER */
+        footer { background:var(--navy); color:rgba(255,255,255,0.6); padding:80px 6% 30px; }
+        .ft-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:3rem; margin-bottom:50px; }
+        .ft-col h4 { color:#fff; margin-bottom:1.5rem; }
+        .ft-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.8rem; }
+
+        @media(max-width:768px) {
+            .hero { grid-template-columns: 1fr; padding-top: 100px; text-align: center; }
+            .hero-desc { margin: 0 auto 2rem; }
+            .nav-links { display:none; }
+        }
+    </style>
+</head>
+<body <?php body_class(); ?>>
+
+<nav>
+    <div class="nav-logo">🐾 La <span>Veterinaria</span></div>
+    <ul class="nav-links">
+        <li><a href="#grooming">Servicios</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#pediatria">Pediatría</a></li>
+        <li><a href="#testimonios">Reseñas</a></li>
+    </ul>
+    <a href="#reservar" class="nav-cta">Agendar Cita</a>
+</nav>
+
+<section class="hero">
+    <div class="reveal">
+        <div class="hero-breadcrumb">Inicio › Spa › <span class="bc-accent">Grooming</span></div>
+        <h1>Cuidado y Belleza<br>para tu <span class="accent">Mejor Amigo</span></h1>
+        <p class="hero-desc">Atención integral y estética profesional para que tu mascota luzca y se sienta increíble.</p>
+        <div class="hero-btns">
+            <a href="#reservar" class="btn-main">Agendar Cita Ahora 🐶</a>
+        </div>
+    </div>
+    <div class="hero-right reveal">
+        <div class="hero-img-wrap">
+            <span style="font-size: 5rem;">🐕</span>
+            <strong>Tu Mascota Aquí</strong>
+            <p style="font-size: 0.8rem; opacity: 0.7;">Sube tu foto desde el editor</p>
+            <div class="hero-float">
+                <div style="font-size: 1.5rem;">⭐</div>
+                <div>
+                    <strong>+500 Clientes</strong>
+                    <p style="font-size: 0.7rem;">Calificación 5/5</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="grooming" class="t-center reveal">
+    <span class="sec-label">Nuestros Servicios</span>
+    <h2 class="sec-title">Estética de Nivel Superior</h2>
+    <div class="spa-row">
+        <div class="spa-tile">
+            <span class="st-icon">🧼</span>
+            <h4>Baño Premium</h4>
+            <p>Shampoo orgánico y secado manual.</p>
+        </div>
+        <div class="spa-tile">
+            <span class="st-icon">✂️</span>
+            <h4>Corte de Raza</h4>
+            <p>Estilismo profesional según estándar.</p>
+        </div>
+        <div class="spa-tile">
+            <span class="st-icon">🦷</span>
+            <h4>Limpieza Dental</h4>
+            <p>Higiene profunda sin sedación.</p>
+        </div>
+    </div>
+</section>
+
+<section id="reservar">
+    <div class="bk-form-card reveal">
+        <h3 class="sec-title">Reserva tu cita</h3>
+        <p style="margin-bottom: 20px;">Selecciona el servicio que buscas:</p>
+        <div class="spa-row" style="margin-top: 0; margin-bottom: 30px; gap: 10px;">
+            <div class="chip active">Baño</div>
+            <div class="chip">Corte</div>
+            <div class="chip">Pediatría</div>
+            <div class="chip">Vacunación</div>
+        </div>
+        <form id="contactForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <input type="text" placeholder="Tu Nombre" style="padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                <input type="email" placeholder="Correo Electrónico" style="padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+            </div>
+            <textarea placeholder="Cuéntanos sobre tu mascota..." style="width: 100%; margin-top: 15px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; min-height: 100px;"></textarea>
+            <button type="submit" class="btn-main" style="width: 100%; margin-top: 20px; border: none; cursor: pointer;">Enviar Solicitud</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="ft-grid">
+        <div class="ft-col">
+            <h4>🐾 La Veterinaria</h4>
+            <p>Cuidando la felicidad de tu hogar a través de la salud de tus mascotas.</p>
+        </div>
+        <div class="ft-col">
+            <h4>Contacto</h4>
+            <p>📍 Calle Principal 123</p>
+            <p>📞 +1 234 567 890</p>
+        </div>
+        <div class="ft-col">
+            <h4>Horarios</h4>
+            <p>Lun - Vie: 8:00 - 19:00</p>
+            <p>Sábados: 9:00 - 14:00</p>
+        </div>
+    </div>
+    <div class="ft-bottom">
+        &copy; <?php echo date('Y'); ?> La Veterinaria Spa. Todos los derechos reservados.
+    </div>
+</footer>
+
+<script>
+    // 1. ANIMACIÓN AL HACER SCROLL (Reveal Effect)
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 2. LÓGICA DE LOS CHIPS (Selección de servicio)
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+        });
+    });
+
+    // 3. ENVÍO DE FORMULARIO (Simulación)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('¡Gracias! Hemos recibido tu solicitud. Nos contactaremos pronto.');
+    });
+</script>
+
+<?php wp_footer(); ?>
+</body>
+</html>
